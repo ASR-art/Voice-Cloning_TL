@@ -1,29 +1,87 @@
+# How to Contribute
 
-# Contribution Guidelines
+This project uses a fork-and-branch workflow.
 
-## Workflow
+1. You **fork** this repository and open your **first PR against `main`**.
+2. The mentor then creates a **personal branch named after your GitHub username** in this repository.
+3. For all later work, open PRs **against your own branch, never `main`**.
 
-1. Fork this repository.
-2. Clone your fork.
-3. Create a new branch.
-4. Make your changes.
-5. Commit your changes.
-6. Push to your fork.
-7. Submit a Pull Request to the original repository.
+---
 
+## Part 1: First PR (against `main`)
 
-## Commit Messages
+### 1. Fork the repository
+Click **Fork** (top right of this repo on GitHub). This creates a copy under your account.
 
-Write meaningful commit messages.
+### 2. Clone your fork
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+```
 
+### 3. Add this repository as `upstream`
+This lets you pull your personal branch later.
+```bash
+git remote add upstream https://github.com/<org-or-mentor>/<repo-name>.git
+git remote -v
+```
+You should see both `origin` (your fork) and `upstream` (this repo).
+
+### 4. Create a branch named after your username
+```bash
+git checkout -b <your-username>
+```
+
+### 5. Make your first change, commit, and push
+```bash
+git add .
+git commit -m "Add first changes"
+git push origin <your-username>
+```
+
+### 6. Open the PR against `main`
+1. Go to your fork on GitHub and click **Compare & pull request**.
+2. Make sure the **base repository** is this repo and the **base branch** is `main`.
+3. Click **Create pull request**.
+
+Now wait for the mentor to create your personal branch `<your-username>` in this repository.
+Do not start Part 2 until your branch exists.
+
+---
+
+## Part 2: All later work (against your own branch)
+
+### 1. Get the latest version of your branch
+```bash
+git fetch upstream
+```
+
+### 2. Create a new working branch from it
+```bash
+git checkout -b <your-username>-<short-topic> upstream/<your-username>
+```
 Example:
+```bash
+git checkout -b aman-xtts-finetuning upstream/aman
+```
 
-git commit -m "Implemented Zero-Shot Voice Cloning"
+### 3. Make changes, commit, and push
+```bash
+git add .
+git commit -m "Describe your change"
+git push origin <your-username>-<short-topic>
+```
 
-## Pull Request Rules
+### 4. Open the PR against your own branch
+1. Go to your fork on GitHub and click **Compare & pull request**.
+2. Set the **base repository** to this repo.
+3. Set the **base branch** to `<your-username>`, **not `main`**.
+4. Click **Create pull request**.
 
-- Explain your contribution clearly.
-- Mention files modified.
-- Include testing results.
-- Attach screenshots where applicable.
-- Do not upload API keys, credentials or private datasets.
+### 5. Next piece of work
+Repeat from Part 2, step 1.
+
+---
+
+## If your PR shows the wrong base branch
+On the PR page, click **Edit** next to the title, change the base branch to `<your-username>`, and save.
