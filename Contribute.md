@@ -15,14 +15,14 @@ Click **Fork** (top right of this repo on GitHub). This creates a copy under you
 
 ### 2. Clone your fork
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/<your-username>/Voice-Cloning_TL.git
+cd Voice-Cloning_TL
 ```
 
 ### 3. Add this repository as `upstream`
 This lets you pull your personal branch later.
 ```bash
-git remote add upstream https://github.com/<org-or-mentor>/<repo-name>.git
+git remote add upstream https://github.com/kkBansal1503/Voice-Cloning_TL.git
 git remote -v
 ```
 You should see both `origin` (your fork) and `upstream` (this repo).
