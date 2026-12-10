@@ -1,0 +1,28 @@
+# Python virtual environment (libraries, bahut saari files)
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Audio files: apni awaaz ki recording kabhi public repo mein nahi jaani chahiye
+data/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Model files (GBs ki hoti hain)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Scripts se bane plots
+*.png
+
+# Editor / notebook settings
+.vscode/
+.ipynb_checkpoints/
